@@ -30,28 +30,36 @@ def main():
     asteroidfield = AsteroidField()
     
     while True:
-        log_state()
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                return
-        
-        updatable.update(dt)
-        for obj in asteroids:
-           if obj.collides_with(player):
-               log_event("player_hit")
-               print("Game Over!")
-               sys.exit()
-        
-        screen.fill("black")
-        
-        for obj in drawable:
-            obj.draw(screen)
-        # player.draw(screen)
-        # player.update(dt)
-        
-        pygame.display.flip()
-        dt = clock.tick(60) / 1000
-        # print(dt)
+            log_state()
+
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    return
+
+            updatable.update(dt)
+
+            for asteroid in asteroids:
+                if asteroid.collides_with(player):
+                    log_event("player_hit")
+                    print("Game over!")
+                    sys.exit()
+
+                for shot in shots:
+                    if asteroid.collides_with(shot):
+                        log_event("asteroid_shot")
+                        shot.kill()
+                        # asteroid.kill()
+                        asteroid.split()
+
+            screen.fill("black")
+
+            for obj in drawable:
+                obj.draw(screen)
+
+            pygame.display.flip()
+
+            # limit the framerate to 60 FPS
+            dt = clock.tick(60) / 1000
 
 
 if __name__ == "__main__":
